@@ -1,0 +1,677 @@
+random_password.db_master_password: Refreshing state... [id=none]
+aws_secretsmanager_secret.db_password: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:090158036394:secret:wordpress-ha/rds/master-password-jWHuPp]
+aws_lb_target_group.wordpress: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:090158036394:targetgroup/wordpress-ha-tg/e60fb4aa504c7bd7]
+aws_lb.wordpress: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:090158036394:loadbalancer/app/wordpress-ha-alb/8e8be0251035b8b5]
+aws_db_subnet_group.wordpress: Refreshing state... [id=wordpress-ha-db-subnet-group]
+aws_secretsmanager_secret_version.db_password: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:090158036394:secret:wordpress-ha/rds/master-password-jWHuPp|terraform-20260605120809358500000002]
+aws_rds_cluster.wordpress: Refreshing state... [id=wordpress-db]
+aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:090158036394:listener/app/wordpress-ha-alb/8e8be0251035b8b5/1719dc686d54949c]
+aws_rds_cluster_instance.writer: Refreshing state... [id=wordpress-ha-aurora-writer]
+aws_instance.wordpress: Refreshing state... [id=i-066467301fc825763]
+aws_lb_target_group_attachment.wordpress: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:090158036394:targetgroup/wordpress-ha-tg/e60fb4aa504c7bd7-20260605122004325000000002]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # aws_db_subnet_group.wordpress has been deleted
+  - resource "aws_db_subnet_group" "wordpress" {
+        id                      = "wordpress-ha-db-subnet-group"
+      - name                    = "wordpress-ha-db-subnet-group" -> null
+        tags                    = {
+            "Environment" = "learner-lab"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "wordpress-ha-db-subnet-group"
+            "Phase"       = "fase-2-wordpress-rds"
+            "Project"     = "wordpress-ha"
+        }
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_instance.wordpress has been deleted
+  - resource "aws_instance" "wordpress" {
+      - id                                   = "i-066467301fc825763" -> null
+      - private_ip                           = "10.0.10.156" -> null
+        tags                                 = {
+            "Environment" = "learner-lab"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "wordpress-ha-wordpress-ec2"
+            "Phase"       = "fase-2-wordpress-rds"
+            "Project"     = "wordpress-ha"
+        }
+        # (39 unchanged attributes hidden)
+
+        # (8 unchanged blocks hidden)
+    }
+
+  # aws_lb.wordpress has been deleted
+  - resource "aws_lb" "wordpress" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:090158036394:loadbalancer/app/wordpress-ha-alb/8e8be0251035b8b5" -> null
+      - dns_name                                                     = "wordpress-ha-alb-156159827.us-east-1.elb.amazonaws.com" -> null
+        id                                                           = "arn:aws:elasticloadbalancing:us-east-1:090158036394:loadbalancer/app/wordpress-ha-alb/8e8be0251035b8b5"
+        name                                                         = "wordpress-ha-alb"
+        tags                                                         = {
+            "Environment" = "learner-lab"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "wordpress-ha-alb"
+            "Phase"       = "fase-2-wordpress-rds"
+            "Project"     = "wordpress-ha"
+        }
+        # (25 unchanged attributes hidden)
+
+        # (4 unchanged blocks hidden)
+    }
+
+  # aws_lb_target_group.wordpress has been deleted
+  - resource "aws_lb_target_group" "wordpress" {
+      - arn                                = "arn:aws:elasticloadbalancing:us-east-1:090158036394:targetgroup/wordpress-ha-tg/e60fb4aa504c7bd7" -> null
+        id                                 = "arn:aws:elasticloadbalancing:us-east-1:090158036394:targetgroup/wordpress-ha-tg/e60fb4aa504c7bd7"
+        name                               = "wordpress-ha-tg"
+        tags                               = {
+            "Environment" = "learner-lab"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "wordpress-ha-tg"
+            "Phase"       = "fase-2-wordpress-rds"
+            "Project"     = "wordpress-ha"
+        }
+        # (17 unchanged attributes hidden)
+
+        # (5 unchanged blocks hidden)
+    }
+
+  # aws_rds_cluster.wordpress has been deleted
+  - resource "aws_rds_cluster" "wordpress" {
+      - endpoint                              = "wordpress-db.cluster-cos0xidjatfv.us-east-1.rds.amazonaws.com" -> null
+      - engine                                = "aurora-mysql" -> null
+      - engine_version                        = "8.0.mysql_aurora.3.04.0" -> null
+      - id                                    = "wordpress-db" -> null
+      - master_password_wo                    = (write-only attribute) -> null
+      - port                                  = 3306 -> null
+      - reader_endpoint                       = "wordpress-db.cluster-ro-cos0xidjatfv.us-east-1.rds.amazonaws.com" -> null
+        tags                                  = {
+            "Environment" = "learner-lab"
+            "ManagedBy"   = "Terraform"
+            "Name"        = "wordpress-ha-aurora-cluster"
+            "Phase"       = "fase-2-wordpress-rds"
+            "Project"     = "wordpress-ha"
+        }
+        # (50 unchanged attributes hidden)
+    }
+
+  # aws_secretsmanager_secret.db_password has been deleted
+  - resource "aws_secretsmanager_secret" "db_password" {
+      - arn                            = "arn:aws:secretsmanager:us-east-1:090158036394:secret:wordpress-ha/rds/master-password-jWHuPp" -> null
+      - id                             = "arn:aws:secretsmanager:us-east-1:090158036394:secret:wordpress-ha/rds/master-password-jWHuPp" -> null
+        name                           = "wordpress-ha/rds/master-password"
+        tags                           = {
+            "Environment" = "learner-lab"
+            "ManagedBy"   = "Terraform"
+            "Phase"       = "fase-2-wordpress-rds"
+            "Project"     = "wordpress-ha"
+        }
+        # (7 unchanged attributes hidden)
+    }
+
+
+Unless you have made equivalent changes to your configuration, or ignored the
+relevant attributes using ignore_changes, the following plan may include
+actions to undo or respond to these changes.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_db_subnet_group.wordpress will be created
+  + resource "aws_db_subnet_group" "wordpress" {
+      + arn                     = (known after apply)
+      + description             = "Subnet group per a Aurora MySQL WordPress (subredes privades)"
+      + id                      = (known after apply)
+      + name                    = "wordpress-ha-db-subnet-group"
+      + name_prefix             = (known after apply)
+      + subnet_ids              = [
+          + "subnet-04371682d588f1dbf",
+          + "subnet-073ca2f9a23cc79a5",
+        ]
+      + supported_network_types = (known after apply)
+      + tags                    = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-db-subnet-group"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + tags_all                = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-db-subnet-group"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+  # aws_instance.wordpress will be created
+  + resource "aws_instance" "wordpress" {
+      + ami                                  = "ami-08e6829e013be2292"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + cpu_core_count                       = (known after apply)
+      + cpu_threads_per_core                 = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-04371682d588f1dbf"
+      + tags                                 = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-wordpress-ec2"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + tags_all                             = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-wordpress-ec2"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = (sensitive value)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + vpc_security_group_ids               = [
+          + "sg-0e25c516d34b8b73b",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options (known after apply)
+
+      + network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device (known after apply)
+    }
+
+  # aws_lb.wordpress will be created
+  + resource "aws_lb" "wordpress" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = false
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 60
+      + internal                                                     = false
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "wordpress-ha-alb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + security_groups                                              = [
+          + "sg-05331116d0b5c93ca",
+        ]
+      + subnets                                                      = [
+          + "subnet-02b73fb1b273fb4d6",
+          + "subnet-07e607426794e6fad",
+        ]
+      + tags                                                         = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-alb"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + tags_all                                                     = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-alb"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + subnet_mapping (known after apply)
+    }
+
+  # aws_lb_listener.http will be created
+  + resource "aws_lb_listener" "http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = (known after apply)
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # aws_lb_target_group.wordpress will be created
+  + resource "aws_lb_target_group" "wordpress" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "300"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "wordpress-ha-tg"
+      + name_prefix                        = (known after apply)
+      + port                               = 80
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + slow_start                         = 0
+      + tags                               = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-tg"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + tags_all                           = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-tg"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = "vpc-0b351957dbe95ffc7"
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 30
+          + matcher             = "200,301,302"
+          + path                = "/wp-login.php"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 10
+          + unhealthy_threshold = 3
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # aws_lb_target_group_attachment.wordpress will be created
+  + resource "aws_lb_target_group_attachment" "wordpress" {
+      + id               = (known after apply)
+      + port             = 80
+      + target_group_arn = (known after apply)
+      + target_id        = (known after apply)
+    }
+
+  # aws_rds_cluster.wordpress will be created
+  + resource "aws_rds_cluster" "wordpress" {
+      + allocated_storage                     = (known after apply)
+      + apply_immediately                     = (known after apply)
+      + arn                                   = (known after apply)
+      + availability_zones                    = (known after apply)
+      + backup_retention_period               = 1
+      + ca_certificate_identifier             = (known after apply)
+      + ca_certificate_valid_till             = (known after apply)
+      + cluster_identifier                    = "wordpress-db"
+      + cluster_identifier_prefix             = (known after apply)
+      + cluster_members                       = (known after apply)
+      + cluster_resource_id                   = (known after apply)
+      + cluster_scalability_type              = (known after apply)
+      + copy_tags_to_snapshot                 = false
+      + database_insights_mode                = (known after apply)
+      + database_name                         = "wordpressdb01"
+      + db_cluster_parameter_group_name       = (known after apply)
+      + db_subnet_group_name                  = "wordpress-ha-db-subnet-group"
+      + db_system_id                          = (known after apply)
+      + delete_automated_backups              = true
+      + deletion_protection                   = false
+      + enable_global_write_forwarding        = false
+      + enable_http_endpoint                  = false
+      + enable_local_write_forwarding         = false
+      + endpoint                              = (known after apply)
+      + engine                                = "aurora-mysql"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_mode                           = "provisioned"
+      + engine_version                        = "8.0.mysql_aurora.3.04.0"
+      + engine_version_actual                 = (known after apply)
+      + hosted_zone_id                        = (known after apply)
+      + iam_roles                             = (known after apply)
+      + id                                    = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + master_password                       = (sensitive value)
+      + master_password_wo                    = (write-only attribute)
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + master_username                       = "admin"
+      + monitoring_interval                   = (known after apply)
+      + monitoring_role_arn                   = (known after apply)
+      + network_type                          = (known after apply)
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = (known after apply)
+      + preferred_backup_window               = "03:00-04:00"
+      + preferred_maintenance_window          = (known after apply)
+      + reader_endpoint                       = (known after apply)
+      + skip_final_snapshot                   = true
+      + storage_encrypted                     = (known after apply)
+      + storage_type                          = (known after apply)
+      + tags                                  = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-aurora-cluster"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + tags_all                              = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-aurora-cluster"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + vpc_security_group_ids                = [
+          + "sg-01544bb55fbfc042d",
+        ]
+    }
+
+  # aws_rds_cluster_instance.writer will be created
+  + resource "aws_rds_cluster_instance" "writer" {
+      + apply_immediately                     = (known after apply)
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + ca_cert_identifier                    = (known after apply)
+      + cluster_identifier                    = (known after apply)
+      + copy_tags_to_snapshot                 = false
+      + db_parameter_group_name               = (known after apply)
+      + db_subnet_group_name                  = "wordpress-ha-db-subnet-group"
+      + dbi_resource_id                       = (known after apply)
+      + endpoint                              = (known after apply)
+      + engine                                = "aurora-mysql"
+      + engine_version                        = "8.0.mysql_aurora.3.04.0"
+      + engine_version_actual                 = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + identifier                            = "wordpress-ha-aurora-writer"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t3.medium"
+      + kms_key_id                            = (known after apply)
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + network_type                          = (known after apply)
+      + performance_insights_enabled          = (known after apply)
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = (known after apply)
+      + preferred_backup_window               = (known after apply)
+      + preferred_maintenance_window          = (known after apply)
+      + promotion_tier                        = 0
+      + publicly_accessible                   = (known after apply)
+      + storage_encrypted                     = (known after apply)
+      + tags                                  = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-aurora-writer"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+          + "Role"        = "writer"
+        }
+      + tags_all                              = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "wordpress-ha-aurora-writer"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+          + "Role"        = "writer"
+        }
+      + writer                                = (known after apply)
+    }
+
+  # aws_secretsmanager_secret.db_password will be created
+  + resource "aws_secretsmanager_secret" "db_password" {
+      + arn                            = (known after apply)
+      + description                    = "Contrasenya master de RDS Aurora WordPress"
+      + force_overwrite_replica_secret = false
+      + id                             = (known after apply)
+      + name                           = "wordpress-ha/rds/master-password"
+      + name_prefix                    = (known after apply)
+      + policy                         = (known after apply)
+      + recovery_window_in_days        = 0
+      + tags                           = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+      + tags_all                       = {
+          + "Environment" = "learner-lab"
+          + "ManagedBy"   = "Terraform"
+          + "Phase"       = "fase-2-wordpress-rds"
+          + "Project"     = "wordpress-ha"
+        }
+
+      + replica (known after apply)
+    }
+
+  # aws_secretsmanager_secret_version.db_password will be created
+  + resource "aws_secretsmanager_secret_version" "db_password" {
+      + arn                  = (known after apply)
+      + has_secret_string_wo = (known after apply)
+      + id                   = (known after apply)
+      + secret_id            = (known after apply)
+      + secret_string        = (sensitive value)
+      + secret_string_wo     = (write-only attribute)
+      + version_id           = (known after apply)
+      + version_stages       = (known after apply)
+    }
+
+Plan: 10 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ alb_arn               = "arn:aws:elasticloadbalancing:us-east-1:090158036394:loadbalancer/app/wordpress-ha-alb/8e8be0251035b8b5" -> (known after apply)
+  ~ alb_dns_name          = "wordpress-ha-alb-156159827.us-east-1.elb.amazonaws.com" -> (known after apply)
+  ~ alb_url               = "http://wordpress-ha-alb-156159827.us-east-1.elb.amazonaws.com" -> (known after apply)
+  ~ db_secret_arn         = (sensitive value)
+  ~ rds_cluster_endpoint  = "wordpress-db.cluster-cos0xidjatfv.us-east-1.rds.amazonaws.com" -> (known after apply)
+  ~ rds_cluster_id        = "wordpress-db" -> (known after apply)
+  ~ rds_cluster_port      = 3306 -> (known after apply)
+  ~ rds_reader_endpoint   = "wordpress-db.cluster-ro-cos0xidjatfv.us-east-1.rds.amazonaws.com" -> (known after apply)
+  ~ target_group_arn      = "arn:aws:elasticloadbalancing:us-east-1:090158036394:targetgroup/wordpress-ha-tg/e60fb4aa504c7bd7" -> (known after apply)
+  ~ wordpress_instance_id = "i-066467301fc825763" -> (known after apply)
+  ~ wordpress_private_ip  = "10.0.10.156" -> (known after apply)
+aws_secretsmanager_secret.db_password: Creating...
+aws_db_subnet_group.wordpress: Creating...
+aws_lb.wordpress: Creating...
+aws_lb_target_group.wordpress: Creating...
+aws_secretsmanager_secret.db_password: Creation complete after 0s [id=arn:aws:secretsmanager:us-east-1:090158036394:secret:wordpress-ha/rds/master-password-U7KKtI]
+aws_secretsmanager_secret_version.db_password: Creating...
+aws_secretsmanager_secret_version.db_password: Creation complete after 1s [id=arn:aws:secretsmanager:us-east-1:090158036394:secret:wordpress-ha/rds/master-password-U7KKtI|terraform-20260605190402393700000002]
+aws_db_subnet_group.wordpress: Creation complete after 1s [id=wordpress-ha-db-subnet-group]
+aws_rds_cluster.wordpress: Creating...
+aws_lb_target_group.wordpress: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:090158036394:targetgroup/wordpress-ha-tg/079535445689c9c5]
+aws_lb.wordpress: Still creating... [00m10s elapsed]
+aws_rds_cluster.wordpress: Still creating... [00m10s elapsed]
+aws_lb.wordpress: Still creating... [00m20s elapsed]
+aws_rds_cluster.wordpress: Still creating... [00m20s elapsed]
+aws_lb.wordpress: Still creating... [00m30s elapsed]
+aws_rds_cluster.wordpress: Still creating... [00m30s elapsed]
+aws_rds_cluster.wordpress: Creation complete after 32s [id=wordpress-db]
+aws_rds_cluster_instance.writer: Creating...
+aws_lb.wordpress: Still creating... [00m40s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [00m10s elapsed]
+aws_lb.wordpress: Still creating... [00m50s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [00m20s elapsed]
+aws_lb.wordpress: Still creating... [01m00s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [00m30s elapsed]
+aws_lb.wordpress: Still creating... [01m10s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [00m40s elapsed]
+aws_lb.wordpress: Still creating... [01m20s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [00m50s elapsed]
+aws_lb.wordpress: Still creating... [01m30s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [01m00s elapsed]
+aws_lb.wordpress: Still creating... [01m40s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [01m10s elapsed]
+aws_lb.wordpress: Still creating... [01m50s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [01m20s elapsed]
+aws_lb.wordpress: Still creating... [02m00s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [01m30s elapsed]
+aws_lb.wordpress: Still creating... [02m10s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [01m40s elapsed]
+aws_lb.wordpress: Still creating... [02m20s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [01m50s elapsed]
+aws_lb.wordpress: Still creating... [02m30s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [02m00s elapsed]
+aws_lb.wordpress: Still creating... [02m40s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [02m10s elapsed]
+aws_lb.wordpress: Still creating... [02m50s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [02m20s elapsed]
+aws_lb.wordpress: Still creating... [03m00s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [02m30s elapsed]
+aws_lb.wordpress: Creation complete after 3m3s [id=arn:aws:elasticloadbalancing:us-east-1:090158036394:loadbalancer/app/wordpress-ha-alb/4d078692b004ccd3]
+aws_lb_listener.http: Creating...
+aws_lb_listener.http: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:090158036394:listener/app/wordpress-ha-alb/4d078692b004ccd3/a9c0e2fd9cc8b8d2]
+aws_rds_cluster_instance.writer: Still creating... [02m40s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [02m50s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [03m00s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [03m10s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [03m20s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [03m30s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [03m40s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [03m50s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [04m00s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [04m10s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [04m20s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [04m30s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [04m40s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [04m50s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [05m00s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [05m10s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [05m20s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [05m30s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [05m40s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [05m50s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [06m00s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [06m10s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [06m20s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [06m30s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [06m40s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [06m50s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [07m00s elapsed]
+aws_rds_cluster_instance.writer: Still creating... [07m10s elapsed]
+aws_rds_cluster_instance.writer: Creation complete after 7m11s [id=wordpress-ha-aurora-writer]
+aws_instance.wordpress: Creating...
+aws_instance.wordpress: Still creating... [00m10s elapsed]
+aws_instance.wordpress: Creation complete after 14s [id=i-071ae9be3cbfa2678]
+aws_lb_target_group_attachment.wordpress: Creating...
+aws_lb_target_group_attachment.wordpress: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-1:090158036394:targetgroup/wordpress-ha-tg/079535445689c9c5-20260605191200910200000004]
+
+Apply complete! Resources: 10 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alb_arn = "arn:aws:elasticloadbalancing:us-east-1:090158036394:loadbalancer/app/wordpress-ha-alb/4d078692b004ccd3"
+alb_dns_name = "wordpress-ha-alb-171179685.us-east-1.elb.amazonaws.com"
+alb_url = "http://wordpress-ha-alb-171179685.us-east-1.elb.amazonaws.com"
+db_name = "wordpressdb01"
+db_secret_arn = <sensitive>
+rds_cluster_endpoint = "wordpress-db.cluster-cos0xidjatfv.us-east-1.rds.amazonaws.com"
+rds_cluster_id = "wordpress-db"
+rds_cluster_port = 3306
+rds_reader_endpoint = "wordpress-db.cluster-ro-cos0xidjatfv.us-east-1.rds.amazonaws.com"
+target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:090158036394:targetgroup/wordpress-ha-tg/079535445689c9c5"
+target_group_name = "wordpress-ha-tg"
+wordpress_instance_id = "i-071ae9be3cbfa2678"
+wordpress_private_ip = "10.0.10.150"
