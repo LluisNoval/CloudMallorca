@@ -9,3 +9,9 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Logs
+*.log
+*.log.err
+tf-apply-*.log
+tf-repair.log
